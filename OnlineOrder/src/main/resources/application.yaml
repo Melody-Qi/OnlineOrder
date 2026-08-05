@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: OnlineOrder
+  cache:
+    caffeine:
+      spec: expireAfterWrite=1m
+  jackson:
+    default-property-inclusion: non_null     # (1) Exclude null-valued fields
+    property-naming-strategy: SNAKE_CASE    # (2) Auto-convert camelCase to snake_case
+  datasource:
+    url: jdbc:postgresql://${DATABASE_URL:localhost}:5432/onlineorder   # (1) Database URL
+    username: ${DATABASE_USERNAME:postgres}                             # (2) Username
+    password: ${DATABASE_PASSWORD:secret}                                 # (3) Password
+    driver-class-name: org.postgresql.Driver
+  sql:
+    init:
+      mode: ${INIT_DB:always}                          # ① Database init mode
+      schema-locations: "classpath:database-init.sql"  # ② Init SQL script location
+
+logging:
+  level:
+    org.apache.coyote.http11.Http11InputBuffer: TRACE # Incoming HTTP requests
+    org.springframework.jdbc.datasource.init: DEBUG
+    org.springframework.jdbc.core: DEBUG                 # SQL

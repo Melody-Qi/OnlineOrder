@@ -1,0 +1,20 @@
+# Gradle
+OnlineOrder/build/
+OnlineOrder/.gradle/
+OnlineOrder/bin/
+
+# IntelliJ IDEA
+OnlineOrder/.idea/
+OnlineOrder/*.iml
+OnlineOrder/out/
+
+# Node
+doordash-app/node_modules/
+doordash-app/build/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
