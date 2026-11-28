@@ -18,3 +18,5 @@ doordash-app/build/
 # OS
 .DS_Store
 Thumbs.db
+
+OnlineOrder/onlineorder.tar.gz

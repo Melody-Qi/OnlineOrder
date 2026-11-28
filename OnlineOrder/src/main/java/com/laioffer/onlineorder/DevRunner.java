@@ -17,6 +17,9 @@ public class DevRunner implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) {
         // Create one development account after database initialization.
-        customerService.signUp("foo@mail.com", "123456", "Foo", "Bar");
+        // Skip if it already exists (INIT_DB=never 时数据库不会被清，账号可能已存在，重复注册会抛唯一键冲突导致应用退出)
+        if (customerService.getCustomerByEmail("foo@mail.com") == null) {
+            customerService.signUp("foo@mail.com", "123456", "Foo", "Bar");
+        }
     }
 }

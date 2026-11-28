@@ -1,65 +1,92 @@
-const checkResponse = (response, errorMessage) => {
-  if (!response.ok) {
-    throw new Error(errorMessage);
-  }
-  return response;
-};
-
 export const login = (credentials) => {
-  const params = new URLSearchParams({
-    username: credentials.username,
-    password: credentials.password,
-  });
+  const loginUrl = `/login?username=${credentials.username}&password=${credentials.password}`;
 
-  return fetch(`/login?${params.toString()}`, {
-    method: 'POST',
+  // fetch will return something called a Promise
+  return fetch(loginUrl, {
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
-  }).then((response) => checkResponse(response, 'Fail to log in'));
+  }).then((response) => {
+    if (response.status < 200 || response.status >= 300) {
+      throw Error("Fail to log in");
+    }
+  }); // returns a promise
 };
 
-export const signup = (data) =>
-  fetch('/signup', {
-    method: 'POST',
+export const signup = (data) => {
+  const signupUrl = "/signup";
+
+  return fetch(signupUrl, {
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
-    body: JSON.stringify(data),
-  }).then((response) => checkResponse(response, 'Fail to sign up'));
+    body: JSON.stringify(data), // convert a JavaScript object (data) into a JSON string representation.
+  }).then((response) => {
+    if (response.status < 200 || response.status >= 300) {
+      throw Error("Fail to sign up");
+    }
+  });
+};
 
-export const getMenus = (restaurantId) =>
-  fetch(`/restaurant/${restaurantId}/menu`)
-    .then((response) => checkResponse(response, 'Fail to get menus'))
-    .then((response) => response.json());
+export const getMenus = (restId) => {
+  return fetch(`/restaurant/${restId}/menu`).then((response) => {
+    if (response.status < 200 || response.status >= 300) {
+      throw Error("Fail to get menus");
+    }
 
-export const getRestaurants = () =>
-  fetch('/restaurants/menu')
-    .then((response) => checkResponse(response, 'Fail to get restaurants'))
-    .then((response) => response.json());
+    return response.json(); // reads the response body and parses it as JSON
+  });
+};
 
-export const getCart = () =>
-  fetch('/cart')
-    .then((response) => checkResponse(response, 'Fail to get shopping cart data'))
-    .then((response) => response.json());
+export const getRestaurants = () => {
+  return fetch("/restaurants/menu").then((response) => {
+    if (response.status < 200 || response.status >= 300) {
+      throw Error("Fail to get restaurants");
+    }
 
-export const checkout = () =>
-  fetch('/cart/checkout', {
-    method: 'POST',
+    return response.json();
+  });
+};
+
+export const getCart = () => {
+  return fetch("/cart").then((response) => {
+    if (response.status < 200 || response.status >= 300) {
+      throw Error("Fail to get shopping cart data");
+    }
+
+    return response.json();
+  });
+};
+
+export const checkout = () => {
+  return fetch("/cart/checkout", {
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
-  }).then((response) => checkResponse(response, 'Fail to checkout'));
+  }).then((response) => {
+    if (response.status < 200 || response.status >= 300) {
+      throw Error("Fail to checkout");
+    }
+  });
+};
 
-export const addItemToCart = (itemId) =>
-  fetch('/cart', {
-    method: 'POST',
+export const addItemToCart = (itemId) => {
+  const payload = {
+    menu_id: itemId,
+  };
+
+  return fetch(`/cart`, {
+    method: "POST",
     headers: {
-      'Content-Type': 'application/json',
+      "Content-Type": "application/json",
     },
-    body: JSON.stringify({
-      menu_id: itemId,
-    }),
-  }).then((response) =>
-    checkResponse(response, 'Fail to add menu item to shopping cart')
-  );
+    body: JSON.stringify(payload),
+  }).then((response) => {
+    if (response.status < 200 || response.status >= 300) {
+      throw Error("Fail to add menu item to shopping cart");
+    }
+  });
+};

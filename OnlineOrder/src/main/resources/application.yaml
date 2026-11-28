@@ -14,7 +14,7 @@ spring:
     driver-class-name: org.postgresql.Driver
   sql:
     init:
-      mode: ${INIT_DB:always}                          # ① Database init mode
+      mode: ${INIT_DB:never}                           # ① Database init mode (never = 重启不清库; 首次部署时在ECS环境变量设为always初始化一次)
       schema-locations: "classpath:database-init.sql"  # ② Init SQL script location
 
 logging:
